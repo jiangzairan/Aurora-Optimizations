@@ -10,9 +10,6 @@ run/
 # Third-party jars used as compileOnly (not redistributed here)
 libs/
 
-# Bundled Mesa runtime (~62 MB of DLLs); see README
-native/
-
 # Older 26.3 tree kept locally for reference
 old-26.3/
 

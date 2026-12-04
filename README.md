@@ -101,9 +101,16 @@ Aurora 本身不需要 Fabric API。
 1. 在 `libs/` 放入两个 compileOnly 依赖，它们不随仓库分发：
    - `sodium-fabric-0.9.2+mc26.2.jar`
    - `modmenu-20.0.3.jar`
-2. 可选：把 Mesa 的 Windows 运行库放到 `native/windows-x64/`
-   （`opengl32.dll` 与 `libgallium_wgl.dll`，合计约 62 MB），构建时会打进 jar。
-   仓库里没有这两个 DLL；缺了它也能构建，只是 OpenGL 兼容层会报 `missing-runtime`。
+2. Mesa 的 Windows 运行库在 `native/windows-x64/`（`opengl32.dll` + `libgallium_wgl.dll`，约 62 MB），
+   由 **Git LFS** 托管，构建时会打进 jar。克隆前请先装 Git LFS：
+
+   ```bash
+   git lfs install
+   git clone https://github.com/jiangzairan/Aurora-Optimizations.git
+   ```
+
+   没有装 LFS 时克隆到的只是指针文件，构建出来的 jar 会缺运行库，
+   OpenGL 兼容层启动时会报 `missing-runtime`（其余功能不受影响）。
 3. `./gradlew build` → 产物在 `build/libs/aurora-<version>.jar`。
 4. `./gradlew runClient` → 启动开发客户端（`run/` 已被忽略）。
 
