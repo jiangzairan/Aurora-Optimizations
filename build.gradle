@@ -11,6 +11,18 @@ base {
 }
 
 repositories {
+	// Optional integrations are resolved from Maven when libs/ is not populated,
+	// so a clean clone (for example on CI) can build without local jars.
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+		content { includeGroup "maven.modrinth" }
+	}
+	maven {
+		name = "TerraformersMC"
+		url = "https://maven.terraformersmc.com/releases"
+		content { includeGroup "com.terraformersmc" }
+	}
 }
 
 loom {
@@ -28,9 +40,17 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	// Optional integrations. These files are never packaged into the Aurora jar.
-	clientCompileOnly files("libs/sodium-fabric-0.9.2+mc26.2.jar")
-	clientCompileOnly files("libs/modmenu-20.0.3.jar")
+	// Optional integrations. Never packaged into the Aurora jar. A local jar in
+	// libs/ wins so offline builds keep working; otherwise the same versions are
+	// pulled from their public Maven repositories.
+	def sodiumLocal = file("libs/sodium-fabric-0.9.2+mc26.2.jar")
+	def modmenuLocal = file("libs/modmenu-20.0.3.jar")
+	clientCompileOnly sodiumLocal.exists()
+			? files(sodiumLocal)
+			: "maven.modrinth:sodium:mc26.2-0.9.2-fabric"
+	clientCompileOnly modmenuLocal.exists()
+			? files(modmenuLocal)
+			: "com.terraformersmc:modmenu:20.0.3"
 
 	testImplementation platform("org.junit:junit-bom:5.11.4")
 	testImplementation "org.junit.jupiter:junit-jupiter"

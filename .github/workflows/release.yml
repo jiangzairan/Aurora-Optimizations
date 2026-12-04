@@ -1,0 +1,60 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/release.yml"
+      - ".github/release-notes-*.md"
+      - "build.gradle"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout (including the LFS runtime)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build and test
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace
+
+      - name: Collect the mod jar
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for f in build/libs/aurora-*.jar; do
+            case "$f" in
+              *-sources.jar) continue ;;
+            esac
+            cp "$f" dist/
+          done
+          ls -l dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.1.7
+          name: Aurora Optimizations 2.1.7
+          body_path: .github/release-notes-2.1.7.md
+          files: dist/*.jar
+          fail_on_unmatched_files: true
+          make_latest: true
