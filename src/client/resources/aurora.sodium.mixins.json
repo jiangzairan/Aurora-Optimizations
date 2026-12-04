@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "dev.aurora.compat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "dev.aurora.compat.SodiumMixinPlugin",
+  "client": [
+    "SodiumWorldRendererMixin",
+    "RenderSectionManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

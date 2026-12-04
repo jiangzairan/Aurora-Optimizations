@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "aurora",
+  "version": "${version}",
+  "name": "Aurora Optimizations",
+  "description": "Adaptive, reversible render-distance and quality governor for Minecraft 26.2. Forces the Vulkan backend, drives an incremental render-distance path, and manages a verified Mesa OpenGL runtime (Zink, with a hardware D3D12 fallback) so OpenGL-only mods survive on a Vulkan renderer.",
+  "authors": [
+    "Aurora Contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/aurora/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aurora.client.AuroraClient"
+    ],
+    "preLaunch": [
+      "dev.aurora.client.backend.AuroraPreLaunch"
+    ],
+    "modmenu": [
+      "dev.aurora.compat.AuroraModMenu"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "aurora.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "aurora.sodium.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  },
+  "suggests": {
+    "sodium": ">=0.9.2",
+    "modmenu": ">=20.0.3"
+  }
+}

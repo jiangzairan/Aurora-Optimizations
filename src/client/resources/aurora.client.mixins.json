@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "dev.aurora.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MinecraftMixin",
+    "OptionsMixin",
+    "OptionsAccessor",
+    "LevelExtractorMixin",
+    "LevelExtractorAccessor",
+    "LevelRendererMixin",
+    "ViewAreaMixin",
+    "IntegratedServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
